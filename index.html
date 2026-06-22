@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SQL Server · Semana 09 · Infografías</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --lavender:   #C9B8F0;
+    --lavender-d: #7C5CBF;
+    --lavender-l: #EDE7FF;
+    --mint:       #A8E6CF;
+    --mint-d:     #2E8B6B;
+    --mint-l:     #DFFAF0;
+    --peach:      #FFD3B6;
+    --peach-d:    #C0622A;
+    --peach-l:    #FFF0E6;
+    --sky:        #B3D9F7;
+    --sky-d:      #1565A8;
+    --sky-l:      #E8F4FD;
+    --rose:       #F7C5D0;
+    --rose-d:     #C0415A;
+    --rose-l:     #FFF0F3;
+    --white:      #FFFFFF;
+    --gray-100:   #F8F9FC;
+    --gray-200:   #EEF0F6;
+    --gray-700:   #444860;
+    --gray-900:   #1A1B2E;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--gray-100);
+    color: var(--gray-900);
+    overflow-x: hidden;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1A1B2E 0%, #2D1B69 40%, #1A3A5C 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-particles {
+    position: absolute; inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .particle {
+    position: absolute;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: rgba(201, 184, 240, 0.18);
+    white-space: nowrap;
+    animation: drift linear infinite;
+  }
+
+  @keyframes drift {
+    from { transform: translateY(110vh) rotate(-8deg); opacity: 0; }
+    10%  { opacity: 1; }
+    90%  { opacity: 1; }
+    to   { transform: translateY(-10vh) rotate(8deg); opacity: 0; }
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(201,184,240,0.15);
+    border: 1px solid rgba(201,184,240,0.35);
+    border-radius: 100px;
+    padding: 8px 20px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--lavender);
+    margin-bottom: 32px;
+    backdrop-filter: blur(8px);
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 9vw, 7rem);
+    font-weight: 900;
+    line-height: 1.0;
+    color: #fff;
+    margin-bottom: 24px;
+    position: relative;
+  }
+
+  .hero h1 span.accent {
+    background: linear-gradient(90deg, var(--lavender) 0%, var(--sky) 50%, var(--mint) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: 1.15rem;
+    color: rgba(255,255,255,0.6);
+    max-width: 520px;
+    line-height: 1.7;
+    margin-bottom: 56px;
+  }
+
+  .hero-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+  }
+
+  .hero-nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border-radius: 100px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-decoration: none;
+    transition: all .25s;
+    letter-spacing: .5px;
+  }
+
+  .hero-nav a:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(0,0,0,.3); }
+
+  .btn-vistas   { background: var(--lavender); color: var(--lavender-d); }
+  .btn-func     { background: var(--mint);     color: var(--mint-d); }
+  .btn-esq      { background: var(--peach);    color: var(--peach-d); }
+  .btn-idx      { background: var(--sky);      color: var(--sky-d); }
+  .btn-sp       { background: var(--rose);     color: var(--rose-d); }
+
+  /* ─── SECTION WRAPPER ─── */
+  .section {
+    min-height: 100vh;
+    padding: 80px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .s-vistas { background: linear-gradient(160deg, var(--lavender-l) 0%, #fff 60%, var(--lavender-l) 100%); }
+  .s-func   { background: linear-gradient(160deg, var(--mint-l)    0%, #fff 60%, var(--mint-l)    100%); }
+  .s-esq    { background: linear-gradient(160deg, var(--peach-l)   0%, #fff 60%, var(--peach-l)   100%); }
+  .s-idx    { background: linear-gradient(160deg, var(--sky-l)     0%, #fff 60%, var(--sky-l)     100%); }
+  .s-sp     { background: linear-gradient(160deg, var(--rose-l)    0%, #fff 60%, var(--rose-l)    100%); }
+
+  /* ─── SECTION HEADER ─── */
+  .sec-head {
+    text-align: center;
+    margin-bottom: 56px;
+    max-width: 820px;
+  }
+
+  .sec-number {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    opacity: .7;
+  }
+
+  .sec-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 6vw, 4.5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    margin-bottom: 16px;
+  }
+
+  .sec-desc {
+    font-size: 1.05rem;
+    line-height: 1.75;
+    max-width: 640px;
+    margin: 0 auto;
+    color: var(--gray-700);
+  }
+
+  /* accent per section */
+  .s-vistas .sec-number, .s-vistas .sec-title { color: var(--lavender-d); }
+  .s-func   .sec-number, .s-func   .sec-title { color: var(--mint-d); }
+  .s-esq    .sec-number, .s-esq    .sec-title { color: var(--peach-d); }
+  .s-idx    .sec-number, .s-idx    .sec-title { color: var(--sky-d); }
+  .s-sp     .sec-number, .s-sp     .sec-title { color: var(--rose-d); }
+
+  /* ─── GRID ─── */
+  .grid {
+    display: grid;
+    gap: 20px;
+    width: 100%;
+    max-width: 1100px;
+  }
+
+  .g2 { grid-template-columns: repeat(auto-fit, minmax(340px,1fr)); }
+  .g3 { grid-template-columns: repeat(auto-fit, minmax(300px,1fr)); }
+
+  /* ─── CARDS ─── */
+  .card {
+    background: rgba(255,255,255,0.72);
+    backdrop-filter: blur(14px);
+    border-radius: 24px;
+    padding: 32px;
+    box-shadow: 0 4px 24px rgba(0,0,0,.07), 0 1px 3px rgba(0,0,0,.04);
+    border: 1px solid rgba(255,255,255,0.9);
+    transition: transform .25s, box-shadow .25s;
+  }
+
+  .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 48px rgba(0,0,0,.12);
+  }
+
+  .card-icon {
+    width: 48px; height: 48px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    margin-bottom: 18px;
+  }
+
+  .card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .card p {
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: var(--gray-700);
+  }
+
+  /* ─── CODE BLOCK ─── */
+  .code-card {
+    background: var(--gray-900);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 40px rgba(0,0,0,.22);
+    width: 100%;
+    max-width: 1100px;
+  }
+
+  .code-topbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 20px;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+  }
+
+  .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .dot-r { background: #FF5F56; }
+  .dot-y { background: #FFBD2E; }
+  .dot-g { background: #27C93F; }
+
+  .code-file {
+    margin-left: auto;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: rgba(255,255,255,.35);
+    letter-spacing: 1px;
+  }
+
+  .code-body {
+    padding: 28px;
+    overflow-x: auto;
+  }
+
+  .code-body pre {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    line-height: 1.85;
+    color: #e2e8f0;
+    margin: 0;
+  }
+
+  .kw   { color: #C3A6FF; font-weight: 600; }
+  .fn   { color: #82D9F4; }
+  .str  { color: #A8E6CF; }
+  .cm   { color: #6B7A8D; font-style: italic; }
+  .num  { color: #FFD3B6; }
+  .tbl  { color: #F7C5D0; }
+  .op   { color: #94A3B8; }
+
+  /* ─── DIAGRAM ─── */
+  .diagram-wrap {
+    width: 100%;
+    max-width: 1100px;
+    background: rgba(255,255,255,0.72);
+    backdrop-filter: blur(14px);
+    border-radius: 24px;
+    padding: 36px;
+    border: 1px solid rgba(255,255,255,0.9);
+    box-shadow: 0 4px 24px rgba(0,0,0,.07);
+  }
+
+  .diagram-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 24px;
+    text-align: center;
+    color: var(--gray-700);
+  }
+
+  /* ─── TAG LIST ─── */
+  .tag-row {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px;
+  }
+  .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 100px;
+  }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, currentColor, transparent);
+    opacity: .15;
+    margin: 4px 0;
+  }
+
+  /* ─── STAT PILL ─── */
+  .stat-row {
+    display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;
+    margin-bottom: 40px; max-width: 1100px;
+  }
+
+  .stat-pill {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(255,255,255,.75);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 22px 32px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.07);
+    border: 1px solid rgba(255,255,255,.9);
+    min-width: 160px;
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .stat-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--gray-700);
+    text-align: center;
+  }
+
+  /* ─── FLOW ─── */
+  .flow {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    overflow-x: auto;
+    padding: 8px 0 16px;
+    width: 100%;
+  }
+
+  .flow-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 130px;
+    padding: 16px 8px;
+    text-align: center;
+  }
+
+  .flow-circle {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    margin-bottom: 10px;
+    flex-shrink: 0;
+  }
+
+  .flow-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .flow-arrow {
+    font-size: 1.4rem;
+    color: var(--gray-200);
+    flex-shrink: 0;
+    padding: 0 4px;
+  }
+
+  /* ─── TABLE ─── */
+  .styled-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 0.85rem;
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .styled-table th {
+    padding: 14px 20px;
+    text-align: left;
+    font-weight: 700;
+    font-size: 0.78rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .styled-table td {
+    padding: 13px 20px;
+    border-top: 1px solid rgba(0,0,0,.05);
+    line-height: 1.5;
+  }
+
+  .styled-table tr:last-child td:first-child { border-bottom-left-radius: 16px; }
+  .styled-table tr:last-child td:last-child  { border-bottom-right-radius: 16px; }
+
+  /* section-specific color helpers */
+  .c-lav { color: var(--lavender-d); } .bg-lav { background: var(--lavender); }
+  .c-min { color: var(--mint-d); }     .bg-min { background: var(--mint); }
+  .c-pch { color: var(--peach-d); }   .bg-pch { background: var(--peach); }
+  .c-sky { color: var(--sky-d); }     .bg-sky { background: var(--sky); }
+  .c-ros { color: var(--rose-d); }    .bg-ros { background: var(--rose); }
+
+  .bg-lav-l { background: var(--lavender-l); }
+  .bg-min-l { background: var(--mint-l); }
+  .bg-pch-l { background: var(--peach-l); }
+  .bg-sky-l { background: var(--sky-l); }
+  .bg-ros-l { background: var(--rose-l); }
+
+  /* ─── FOOTER ─── */
+  .footer {
+    background: var(--gray-900);
+    color: rgba(255,255,255,.45);
+    text-align: center;
+    padding: 40px 24px;
+    font-size: 0.82rem;
+    letter-spacing: .5px;
+  }
+
+  .footer strong { color: rgba(255,255,255,.8); }
+
+  /* ─── SCROLL REVEAL ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ─── BACK TO TOP ─── */
+  .back-top {
+    position: fixed;
+    bottom: 28px; right: 28px;
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background: var(--gray-900);
+    color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+    text-decoration: none;
+    box-shadow: 0 4px 16px rgba(0,0,0,.25);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .3s, transform .3s;
+    z-index: 100;
+  }
+  .back-top.show { opacity: 1; pointer-events: all; }
+  .back-top:hover { transform: translateY(-3px); }
+
+  /* ─── HIGHLIGHT QUOTE ─── */
+  .quote-box {
+    border-left: 4px solid currentColor;
+    padding: 16px 24px;
+    border-radius: 0 12px 12px 0;
+    font-style: italic;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin: 8px 0;
+  }
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════ HERO -->
+<section class="hero" id="top">
+  <div class="hero-particles" id="particles"></div>
+
+  <div class="hero-badge">📊 Base de Datos II · Semana 09</div>
+
+  <h1>SQL <span class="accent">Server</span></h1>
+
+  <p class="hero-sub">
+    Cinco conceptos fundamentales presentados como infografías interactivas.
+    Diseñado para <strong style="color:#fff;">impresionar</strong> — con sintaxis real, diagramas y ejemplos prácticos.
+  </p>
+
+  <nav class="hero-nav">
+    <a href="#vistas"    class="btn-vistas">① Vistas</a>
+    <a href="#funciones" class="btn-func">② Funciones</a>
+    <a href="#esquemas"  class="btn-esq">③ Esquemas</a>
+    <a href="#indices"   class="btn-idx">④ Índices</a>
+    <a href="#sp"        class="btn-sp">⑤ Stored Procedures</a>
+  </nav>
+</section>
+
+<!-- ════════════════════════════════════════════ 1 · VISTAS -->
+<section class="section s-vistas" id="vistas">
+
+  <div class="sec-head reveal">
+    <div class="sec-number c-lav">01 · SQL Server</div>
+    <h2 class="sec-title">Vistas</h2>
+    <p class="sec-desc">
+      Una <strong>Vista</strong> es una consulta almacenada con nombre que actúa como una tabla virtual.
+      No almacena datos — los recupera dinámicamente desde las tablas base cada vez que se consulta.
+    </p>
+  </div>
+
+  <!-- stat pills -->
+  <div class="stat-row reveal">
+    <div class="stat-pill">
+      <span class="stat-num c-lav">SQL</span>
+      <span class="stat-label">Lenguaje base</span>
+    </div>
+    <div class="stat-pill">
+      <span class="stat-num c-lav">∞</span>
+      <span class="stat-label">Tablas combinables</span>
+    </div>
+    <div class="stat-pill">
+      <span class="stat-num c-lav">3</span>
+      <span class="stat-label">Tipos principales</span>
+    </div>
+    <div class="stat-pill">
+      <span class="stat-num c-lav">🔒</span>
+      <span class="stat-label">Seguridad de datos</span>
+    </div>
+  </div>
+
+  <!-- cards -->
+  <div class="grid g3 reveal" style="margin-bottom:24px; max-width:1100px; width:100%;">
+    <div class="card">
+      <div class="card-icon bg-lav-l">👁️</div>
+      <h3 class="c-lav">Vista Simple</h3>
+      <p>Basada en una sola tabla. No permite operaciones GROUP BY ni funciones de agregado. Permite INSERT, UPDATE y DELETE si cumple condiciones.</p>
+      <div class="tag-row">
+        <span class="tag bg-lav-l c-lav">1 tabla</span>
+        <span class="tag bg-lav-l c-lav">DML posible</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-icon bg-lav-l">🔗</div>
+      <h3 class="c-lav">Vista Compleja</h3>
+      <p>Involucra múltiples tablas con JOINs, funciones de grupo, DISTINCT o subconsultas. Generalmente de solo lectura.</p>
+      <div class="tag-row">
+        <span class="tag bg-lav-l c-lav">JOIN</span>
+        <span class="tag bg-lav-l c-lav">GROUP BY</span>
+        <span class="tag bg-lav-l c-lav">HAVING</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-icon bg-lav-l">⚡</div>
+      <h3 class="c-lav">Vista Materializada</h3>
+      <p>En SQL Server se llama <strong>Indexed View</strong>. Almacena físicamente el resultado de la vista. Mejora el rendimiento en consultas pesadas.</p>
+      <div class="tag-row">
+        <span class="tag bg-lav-l c-lav">SCHEMABINDING</span>
+        <span class="tag bg-lav-l c-lav">CREATE INDEX</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- syntax code -->
+  <div class="code-card reveal" style="margin-bottom:24px;">
+    <div class="code-topbar">
+      <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+      <span class="code-file">vistas_sintaxis.sql</span>
+    </div>
+    <div class="code-body">
+      <pre><span class="cm">-- ① CREAR una vista básica</span>
+<span class="kw">CREATE VIEW</span> <span class="fn">vw_EmpleadosActivos</span>
+<span class="kw">AS</span>
+    <span class="kw">SELECT</span>
+        e.<span class="tbl">emp_id</span>      <span class="kw">AS</span> <span class="str">ID</span>,
+        e.<span class="tbl">nombre</span>     <span class="kw">AS</span> <span class="str">Nombre</span>,
+        d.<span class="tbl">nombre</span>     <span class="kw">AS</span> <span class="str">Departamento</span>,
+        e.<span class="tbl">salario</span>    <span class="kw">AS</span> <span class="str">Salario</span>
+    <span class="kw">FROM</span>  <span class="tbl">Empleados</span>  e
+    <span class="kw">INNER JOIN</span> <span class="tbl">Departamentos</span> d <span class="kw">ON</span> e.<span class="tbl">dep_id</span> <span class="op">=</span> d.<span class="tbl">dep_id</span>
+    <span class="kw">WHERE</span> e.<span class="tbl">activo</span> <span class="op">=</span> <span class="num">1</span>;
+
+<span class="cm">-- ② CONSULTAR la vista (igual que una tabla)</span>
+<span class="kw">SELECT</span> <span class="op">*</span> <span class="kw">FROM</span> <span class="fn">vw_EmpleadosActivos</span>
+<span class="kw">WHERE</span> <span class="tbl">Salario</span> <span class="op">></span> <span class="num">3000</span>;
+
+<span class="cm">-- ③ MODIFICAR una vista existente</span>
+<span class="kw">ALTER VIEW</span> <span class="fn">vw_EmpleadosActivos</span>
+<span class="kw">AS</span>
+    <span class="kw">SELECT</span> e.<span class="tbl">emp_id</span>, e.<span class="tbl">nombre</span>, e.<span class="tbl">salario</span>
+    <span class="kw">FROM</span>  <span class="tbl">Empleados</span> e
+    <span class="kw">WHERE</span> e.<span class="tbl">activo</span> <span class="op">=</span> <span class="num">1</span>;
+
+<span class="cm">-- ④ ELIMINAR una vista</span>
+<span class="kw">DROP VIEW IF EXISTS</span> <span class="fn">vw_EmpleadosActivos</span>;
+
+<span class="cm">-- ⑤ Vista Indexada (Materializada)</span>
+<span class="kw">CREATE VIEW</span> <span class="fn">vw_ResumenVentas</span>
+<span class="kw">WITH SCHEMABINDING</span>
+<span class="kw">AS</span>
+    <span class="kw">SELECT</span> <span class="tbl">producto_id</span>, <span class="fn">SUM</span>(<span class="tbl">total</span>) <span class="kw">AS</span> <span class="str">TotalVentas</span>, <span class="fn">COUNT_BIG</span>(<span class="op">*</span>) <span class="kw">AS</span> <span class="str">Registros</span>
+    <span class="kw">FROM</span> dbo.<span class="tbl">Ventas</span>
+    <span class="kw">GROUP BY</span> <span class="tbl">producto_id</span>;
+
+<span class="kw">CREATE UNIQUE CLUSTERED INDEX</span> idx_ResumenVentas
+    <span class="kw">ON</span> <span class="fn">vw_ResumenVentas</span> (<span class="tbl">producto_id</span>);</pre>
+    </div>
+  </div>
+
+  <!-- advantages / disadvantages -->
+  <div class="grid g2 reveal" style="max-width:1100px; width:100%;">
+    <div class="card">
+      <h3 class="c-lav" style="margin-bottom:16px;">✅ Ventajas</h3>
+      <ul style="list-style:none; display:flex; flex-direction:column; gap:10px;">
+        <li style="display:flex;gap:10px;align-items:flex-start;"><span style="color:var(--lavender-d);">▶</span><span>Simplifica consultas complejas con nombre legible</span></li>
+        <li style="display:flex;gap:10px;align-items:flex-start;"><span style="color:var(--lavender-d);">▶</span><span>Seguridad: expone solo columnas autorizadas</span></li>
+        <li style="display:flex;gap:10px;align-items:flex-start;"><span style="color:var(--lavender-d);">▶</span><span>Independencia lógica: oculta cambios en la estructura</span></li>
+        <li style="display:flex;gap:10px;align-items:flex-start;"><span style="color:var(--lavender-d);">▶</span><span>Reutilización de consultas frecuentes</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--peach-d); margin-bottom:16px;">⚠️ Consideraciones</h3>
+      <ul style="list-style:none; display:flex; flex-direction:column; gap:10px;">
+        <li style="display:flex;gap:10px;align-items:flex-start;"><span style="color:var(--peach-d);">▶</span><span>No almacenan datos (excepto vistas indexadas)</span></li>
+        <li style="display:flex;gap:10px;align-items:flex-start;"><span style="color:var(--peach-d);">▶</span><span>Rendimiento depende de la consulta subyacente</span></li>
+        <li style="display:flex;gap:10px;align-items:flex-start;"><span style="color:var(--peach-d);">▶</span><span>Vistas complejas dificultan INSERT/UPDATE</span></li>
+        <li style="display:flex;gap:10px;align-items:flex-start;"><span style="color:var(--peach-d);">▶</span><span>Pueden crear dependencias difíciles de rastrear</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════ 2 · FUNCIONES -->
+<section class="section s-func" id="funciones">
+
+  <div class="sec-head reveal">
+    <div class="sec-number c-min">02 · SQL Server</div>
+    <h2 class="sec-title">Funciones</h2>
+    <p class="sec-desc">
+      Las <strong>Funciones</strong> son bloques de código reutilizables que reciben parámetros, ejecutan lógica y <strong>siempre retornan un valor</strong>.
+      A diferencia de los procedimientos, pueden usarse directamente en sentencias SELECT.
+    </p>
+  </div>
+
+  <!-- flow -->
+  <div class="diagram-wrap reveal" style="margin-bottom:24px;">
+    <div class="diagram-title">⚙️ Tipos de Funciones en SQL Server</div>
+    <div class="flow">
+      <div class="flow-step">
+        <div class="flow-circle bg-min-l">🔢</div>
+        <div class="flow-label c-min">Escalares<br><small style="font-weight:400;color:var(--gray-700);">Retornan 1 valor</small></div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-circle bg-min-l">📋</div>
+        <div class="flow-label c-min">TVF en Línea<br><small style="font-weight:400;color:var(--gray-700);">1 SELECT → tabla</small></div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-circle bg-min-l">🗃️</div>
+        <div class="flow-label c-min">TVF Multisentencia<br><small style="font-weight:400;color:var(--gray-700);">Lógica compleja</small></div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-circle bg-min-l">📊</div>
+        <div class="flow-label c-min">Funciones del Sistema<br><small style="font-weight:400;color:var(--gray-700);">Integradas en SQL</small></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- stat pills -->
+  <div class="stat-row reveal">
+    <div class="stat-pill"><span class="stat-num c-min">SCALAR</span><span class="stat-label">Un solo valor</span></div>
+    <div class="stat-pill"><span class="stat-num c-min">TVF</span><span class="stat-label">Table-Valued</span></div>
+    <div class="stat-pill"><span class="stat-num c-min">MTVF</span><span class="stat-label">Multi Statement</span></div>
+  </div>
+
+  <div class="code-card reveal" style="margin-bottom:24px;">
+    <div class="code-topbar">
+      <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+      <span class="code-file">funciones_sintaxis.sql</span>
+    </div>
+    <div class="code-body">
+      <pre><span class="cm">-- ① FUNCIÓN ESCALAR — retorna un único valor</span>
+<span class="kw">CREATE FUNCTION</span> <span class="fn">dbo.CalcularIGV</span> (<span class="op">@monto</span> <span class="kw">DECIMAL</span>(<span class="num">10,2</span>))
+<span class="kw">RETURNS DECIMAL</span>(<span class="num">10,2</span>)
+<span class="kw">AS</span>
+<span class="kw">BEGIN</span>
+    <span class="kw">RETURN</span> <span class="op">@monto</span> <span class="op">*</span> <span class="num">0.18</span>;
+<span class="kw">END</span>;
+
+<span class="cm">-- Usar función escalar en SELECT</span>
+<span class="kw">SELECT</span> <span class="tbl">nombre</span>, <span class="tbl">precio</span>,
+       <span class="fn">dbo.CalcularIGV</span>(<span class="tbl">precio</span>) <span class="kw">AS</span> <span class="str">IGV</span>
+<span class="kw">FROM</span> <span class="tbl">Productos</span>;
+
+<span class="cm">-- ② FUNCIÓN TVF EN LÍNEA — retorna una tabla</span>
+<span class="kw">CREATE FUNCTION</span> <span class="fn">dbo.GetEmpleadosPorDep</span> (<span class="op">@dep_id</span> <span class="kw">INT</span>)
+<span class="kw">RETURNS TABLE</span>
+<span class="kw">AS</span>
+<span class="kw">RETURN</span> (
+    <span class="kw">SELECT</span> <span class="tbl">emp_id</span>, <span class="tbl">nombre</span>, <span class="tbl">salario</span>
+    <span class="kw">FROM</span>   <span class="tbl">Empleados</span>
+    <span class="kw">WHERE</span>  <span class="tbl">dep_id</span> <span class="op">=</span> <span class="op">@dep_id</span>
+);
+
+<span class="cm">-- Usar TVF en consulta (como tabla)</span>
+<span class="kw">SELECT</span> <span class="op">*</span>
+<span class="kw">FROM</span>   <span class="fn">dbo.GetEmpleadosPorDep</span>(<span class="num">3</span>)
+<span class="kw">WHERE</span>  <span class="tbl">salario</span> <span class="op">></span> <span class="num">2500</span>;
+
+<span class="cm">-- ③ FUNCIÓN MULTISENTENCIA</span>
+<span class="kw">CREATE FUNCTION</span> <span class="fn">dbo.GetResumenDep</span>()
+<span class="kw">RETURNS</span> <span class="op">@resultado</span> <span class="kw">TABLE</span> (
+    <span class="tbl">departamento</span> <span class="kw">VARCHAR</span>(<span class="num">50</span>),
+    <span class="tbl">total_emp</span>    <span class="kw">INT</span>,
+    <span class="tbl">salario_avg</span>  <span class="kw">DECIMAL</span>(<span class="num">10,2</span>)
+)
+<span class="kw">AS</span>
+<span class="kw">BEGIN</span>
+    <span class="kw">INSERT INTO</span> <span class="op">@resultado</span>
+    <span class="kw">SELECT</span> d.<span class="tbl">nombre</span>, <span class="fn">COUNT</span>(<span class="op">*</span>), <span class="fn">AVG</span>(e.<span class="tbl">salario</span>)
+    <span class="kw">FROM</span>  <span class="tbl">Empleados</span> e
+    <span class="kw">JOIN</span>  <span class="tbl">Departamentos</span> d <span class="kw">ON</span> e.<span class="tbl">dep_id</span> <span class="op">=</span> d.<span class="tbl">dep_id</span>
+    <span class="kw">GROUP BY</span> d.<span class="tbl">nombre</span>;
+    <span class="kw">RETURN</span>;
+<span class="kw">END</span>;
+
+<span class="cm">-- ④ ELIMINAR función</span>
+<span class="kw">DROP FUNCTION IF EXISTS</span> <span class="fn">dbo.CalcularIGV</span>;</pre>
+    </div>
+  </div>
+
+  <!-- comparison table -->
+  <div class="diagram-wrap reveal">
+    <div class="diagram-title">📊 Comparación de Tipos de Funciones</div>
+    <table class="styled-table">
+      <thead style="background:var(--mint); color:var(--mint-d);">
+        <tr>
+          <th>Tipo</th>
+          <th>Retorna</th>
+          <th>Uso en SELECT</th>
+          <th>Permite DML</th>
+          <th>Rendimiento</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="background:var(--mint-l);">
+          <td><strong>Escalar</strong></td>
+          <td>1 valor</td>
+          <td>✅ Directo</td>
+          <td>❌</td>
+          <td>⚠️ Puede ser lento</td>
+        </tr>
+        <tr>
+          <td><strong>TVF en Línea</strong></td>
+          <td>Tabla</td>
+          <td>✅ Como tabla</td>
+          <td>❌</td>
+          <td>✅ Optimizado</td>
+        </tr>
+        <tr style="background:var(--mint-l);">
+          <td><strong>TVF Multisentencia</strong></td>
+          <td>Tabla</td>
+          <td>✅ Como tabla</td>
+          <td>❌</td>
+          <td>⚠️ Menos eficiente</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</section>
+
+<!-- ════════════════════════════════════════════ 3 · ESQUEMAS -->
+<section class="section s-esq" id="esquemas">
+
+  <div class="sec-head reveal">
+    <div class="sec-number c-pch">03 · SQL Server</div>
+    <h2 class="sec-title">Esquemas</h2>
+    <p class="sec-desc">
+      Un <strong>Esquema</strong> es un contenedor lógico que agrupa objetos de base de datos
+      (tablas, vistas, funciones, procedimientos). Actúa como un espacio de nombres que facilita la organización, seguridad y mantenimiento.
+    </p>
+  </div>
+
+  <!-- diagram SVG -->
+  <div class="diagram-wrap reveal" style="margin-bottom:24px;">
+    <div class="diagram-title">🗂️ Estructura de Esquemas en una Base de Datos</div>
+    <svg viewBox="0 0 900 320" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:860px;margin:0 auto;display:block;">
+      <!-- DB container -->
+      <rect x="10" y="10" width="880" height="300" rx="18" fill="#FFF0E6" stroke="#C0622A" stroke-width="2" stroke-dasharray="8,4"/>
+      <text x="450" y="36" text-anchor="middle" fill="#C0622A" font-family="JetBrains Mono,monospace" font-size="13" font-weight="700">DATABASE: EmpresaDB</text>
+
+      <!-- Schema dbo -->
+      <rect x="30" y="55" width="200" height="240" rx="14" fill="#FFDDC5" stroke="#C0622A" stroke-width="1.5"/>
+      <text x="130" y="78" text-anchor="middle" fill="#C0622A" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700">SCHEMA: dbo</text>
+      <rect x="50" y="88" width="160" height="30" rx="8" fill="#fff"/>
+      <text x="130" y="108" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#444860">📋 Empleados</text>
+      <rect x="50" y="126" width="160" height="30" rx="8" fill="#fff"/>
+      <text x="130" y="146" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#444860">📋 Departamentos</text>
+      <rect x="50" y="164" width="160" height="30" rx="8" fill="#fff"/>
+      <text x="130" y="184" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#444860">👁️ vw_Activos</text>
+      <rect x="50" y="202" width="160" height="30" rx="8" fill="#fff"/>
+      <text x="130" y="222" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#444860">⚡ sp_GetEmp</text>
+
+      <!-- Schema ventas -->
+      <rect x="250" y="55" width="200" height="240" rx="14" fill="#FFE8D0" stroke="#C0622A" stroke-width="1.5"/>
+      <text x="350" y="78" text-anchor="middle" fill="#C0622A" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700">SCHEMA: ventas</text>
+      <rect x="270" y="88" width="160" height="30" rx="8" fill="#fff"/>
+      <text x="350" y="108" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#444860">📋 Pedidos</text>
+      <rect x="270" y="126" width="160" height="30" rx="8" fill="#fff"/>
+      <text x="350" y="146" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#444860">📋 Facturas</text>
+      <rect x="270" y="164" width="160" height="30" rx="8" fill="#fff"/>
+      <text x="350" y="184" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#444860">🔢 fn_Total</text>
+
+      <!-- Schema rrhh -->
+      <rect x="470" y="55" width="200" height="240" rx="14" fill="#FFE8D0" stroke="#C0622A" stroke-width="1.5"/>
+      <text x="570" y="78" text-anchor="middle" fill="#C0622A" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700">SCHEMA: rrhh</text>
+      <rect x="490" y="88" width="160" height="30" rx="8" fill="#fff"/>
+      <text x="570" y="108" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#444860">📋 Contratos</text>
+      <rect x="490" y="126" width="160" height="30" rx="8" fill="#fff"/>
+      <text x="570" y="146" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#444860">📋 Asistencia</text>
+      <rect x="490" y="164" width="160" height="30" rx="8" fill="#fff"/>
+      <text x="570" y="184" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#444860">👁️ vw_Planilla</text>
+
+      <!-- Schema audit -->
+      <rect x="690" y="55" width="180" height="240" rx="14" fill="#FFE8D0" stroke="#C0622A" stroke-width="1.5"/>
+      <text x="780" y="78" text-anchor="middle" fill="#C0622A" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700">SCHEMA: audit</text>
+      <rect x="706" y="88" width="148" height="30" rx="8" fill="#fff"/>
+      <text x="780" y="108" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#444860">📋 Logs</text>
+      <rect x="706" y="126" width="148" height="30" rx="8" fill="#fff"/>
+      <text x="780" y="146" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#444860">📋 Cambios</text>
+    </svg>
+  </div>
+
+  <div class="code-card reveal" style="margin-bottom:24px;">
+    <div class="code-topbar">
+      <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+      <span class="code-file">esquemas_sintaxis.sql</span>
+    </div>
+    <div class="code-body">
+      <pre><span class="cm">-- ① CREAR un esquema</span>
+<span class="kw">CREATE SCHEMA</span> <span class="fn">ventas</span>;
+<span class="kw">CREATE SCHEMA</span> <span class="fn">rrhh</span>   <span class="kw">AUTHORIZATION</span> <span class="str">dbo</span>;
+<span class="kw">CREATE SCHEMA</span> <span class="fn">audit</span>;
+
+<span class="cm">-- ② CREAR objetos dentro de un esquema</span>
+<span class="kw">CREATE TABLE</span> <span class="fn">ventas</span>.<span class="tbl">Pedidos</span> (
+    <span class="tbl">pedido_id</span>   <span class="kw">INT PRIMARY KEY IDENTITY</span>,
+    <span class="tbl">cliente_id</span>  <span class="kw">INT</span>            <span class="kw">NOT NULL</span>,
+    <span class="tbl">fecha</span>       <span class="kw">DATE</span>           <span class="kw">DEFAULT GETDATE</span>(),
+    <span class="tbl">total</span>       <span class="kw">DECIMAL</span>(<span class="num">12,2</span>) <span class="kw">NOT NULL</span>
+);
+
+<span class="cm">-- ③ REFERENCIAR objetos con notación schema.objeto</span>
+<span class="kw">SELECT</span> p.<span class="tbl">pedido_id</span>, e.<span class="tbl">nombre</span>
+<span class="kw">FROM</span>   <span class="fn">ventas</span>.<span class="tbl">Pedidos</span>  p
+<span class="kw">JOIN</span>   <span class="fn">dbo</span>.<span class="tbl">Empleados</span>  e <span class="kw">ON</span> p.<span class="tbl">cliente_id</span> <span class="op">=</span> e.<span class="tbl">emp_id</span>;
+
+<span class="cm">-- ④ MOVER un objeto entre esquemas</span>
+<span class="kw">ALTER SCHEMA</span> <span class="fn">audit</span> <span class="kw">TRANSFER</span> <span class="fn">dbo</span>.<span class="tbl">Logs</span>;
+
+<span class="cm">-- ⑤ PERMISOS por esquema</span>
+<span class="kw">GRANT SELECT ON SCHEMA</span> :: <span class="fn">ventas</span> <span class="kw">TO</span> <span class="str">UsuarioVentas</span>;
+<span class="kw">DENY  UPDATE ON SCHEMA</span> :: <span class="fn">audit</span>  <span class="kw">TO</span> <span class="str">UsuarioBasico</span>;
+
+<span class="cm">-- ⑥ CONSULTAR esquemas existentes</span>
+<span class="kw">SELECT</span> <span class="tbl">schema_name</span>, <span class="tbl">schema_owner</span>
+<span class="kw">FROM</span>   <span class="fn">information_schema</span>.<span class="tbl">schemata</span>;</pre>
+    </div>
+  </div>
+
+  <div class="grid g3 reveal" style="max-width:1100px; width:100%;">
+    <div class="card">
+      <div class="card-icon bg-pch-l">📁</div>
+      <h3 class="c-pch">Organización</h3>
+      <p>Permite agrupar objetos relacionados lógicamente. Ej: todas las tablas de ventas bajo el esquema <code style="background:var(--peach-l);padding:2px 6px;border-radius:4px;">ventas.*</code></p>
+    </div>
+    <div class="card">
+      <div class="card-icon bg-pch-l">🔐</div>
+      <h3 class="c-pch">Seguridad Granular</h3>
+      <p>Se puede otorgar o denegar permisos a nivel de esquema completo, sin configurar objeto por objeto.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon bg-pch-l">🔄</div>
+      <h3 class="c-pch">Transferencia</h3>
+      <p>Con <code style="background:var(--peach-l);padding:2px 6px;border-radius:4px;">ALTER SCHEMA TRANSFER</code> puedes mover objetos entre esquemas sin recrearlos.</p>
+    </div>
+  </div>
+
+</section>
+
+<!-- ════════════════════════════════════════════ 4 · ÍNDICES -->
+<section class="section s-idx" id="indices">
+
+  <div class="sec-head reveal">
+    <div class="sec-number c-sky">04 · SQL Server</div>
+    <h2 class="sec-title">Índices</h2>
+    <p class="sec-desc">
+      Un <strong>Índice</strong> es una estructura de datos adicional que acelera la búsqueda de filas en una tabla.
+      Funciona como el índice de un libro: en vez de leer página por página, vas directo al resultado.
+    </p>
+  </div>
+
+  <!-- B-Tree diagram -->
+  <div class="diagram-wrap reveal" style="margin-bottom:24px;">
+    <div class="diagram-title">🌳 Estructura B-Tree de un Índice Clustered</div>
+    <svg viewBox="0 0 860 260" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:860px;display:block;margin:0 auto;">
+      <!-- Root -->
+      <rect x="355" y="10" width="150" height="44" rx="10" fill="#B3D9F7" stroke="#1565A8" stroke-width="2"/>
+      <text x="430" y="37" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="13" fill="#1565A8" font-weight="700">Raíz (Root)</text>
+
+      <!-- Level 2 -->
+      <rect x="100" y="90" width="140" height="40" rx="8" fill="#CCE8FA" stroke="#1565A8" stroke-width="1.5"/>
+      <text x="170" y="115" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#1565A8">Nodo Interno</text>
+      <rect x="360" y="90" width="140" height="40" rx="8" fill="#CCE8FA" stroke="#1565A8" stroke-width="1.5"/>
+      <text x="430" y="115" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#1565A8">Nodo Interno</text>
+      <rect x="620" y="90" width="140" height="40" rx="8" fill="#CCE8FA" stroke="#1565A8" stroke-width="1.5"/>
+      <text x="690" y="115" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#1565A8">Nodo Interno</text>
+
+      <!-- Leaves -->
+      <rect x="20"  y="175" width="120" height="60" rx="8" fill="#E8F4FD" stroke="#1565A8" stroke-width="1.2"/>
+      <text x="80"  y="198" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#1565A8">ID: 1–25</text>
+      <text x="80"  y="214" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#444860">Datos de fila</text>
+
+      <rect x="158" y="175" width="120" height="60" rx="8" fill="#E8F4FD" stroke="#1565A8" stroke-width="1.2"/>
+      <text x="218" y="198" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#1565A8">ID: 26–50</text>
+      <text x="218" y="214" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#444860">Datos de fila</text>
+
+      <rect x="296" y="175" width="120" height="60" rx="8" fill="#E8F4FD" stroke="#1565A8" stroke-width="1.2"/>
+      <text x="356" y="198" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#1565A8">ID: 51–75</text>
+      <text x="356" y="214" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#444860">Datos de fila</text>
+
+      <rect x="434" y="175" width="120" height="60" rx="8" fill="#E8F4FD" stroke="#1565A8" stroke-width="1.2"/>
+      <text x="494" y="198" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#1565A8">ID: 76–100</text>
+      <text x="494" y="214" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#444860">Datos de fila</text>
+
+      <rect x="572" y="175" width="120" height="60" rx="8" fill="#E8F4FD" stroke="#1565A8" stroke-width="1.2"/>
+      <text x="632" y="198" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#1565A8">ID: 101–150</text>
+      <text x="632" y="214" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#444860">Datos de fila</text>
+
+      <rect x="710" y="175" width="130" height="60" rx="8" fill="#E8F4FD" stroke="#1565A8" stroke-width="1.2"/>
+      <text x="775" y="198" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#1565A8">ID: 151+</text>
+      <text x="775" y="214" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#444860">Datos de fila</text>
+
+      <!-- connections Root → L2 -->
+      <line x1="430" y1="54"  x2="170" y2="90"  stroke="#1565A8" stroke-width="1.5" opacity=".5"/>
+      <line x1="430" y1="54"  x2="430" y2="90"  stroke="#1565A8" stroke-width="1.5" opacity=".5"/>
+      <line x1="430" y1="54"  x2="690" y2="90"  stroke="#1565A8" stroke-width="1.5" opacity=".5"/>
+      <!-- L2 → leaves -->
+      <line x1="170" y1="130" x2="80"  y2="175" stroke="#1565A8" stroke-width="1.2" opacity=".4"/>
+      <line x1="170" y1="130" x2="218" y2="175" stroke="#1565A8" stroke-width="1.2" opacity=".4"/>
+      <line x1="430" y1="130" x2="356" y2="175" stroke="#1565A8" stroke-width="1.2" opacity=".4"/>
+      <line x1="430" y1="130" x2="494" y2="175" stroke="#1565A8" stroke-width="1.2" opacity=".4"/>
+      <line x1="690" y1="130" x2="632" y2="175" stroke="#1565A8" stroke-width="1.2" opacity=".4"/>
+      <line x1="690" y1="130" x2="775" y2="175" stroke="#1565A8" stroke-width="1.2" opacity=".4"/>
+      <!-- leaf chain arrows -->
+      <line x1="140" y1="205" x2="158" y2="205" stroke="#1565A8" stroke-width="1.5" marker-end="url(#arr)"/>
+      <line x1="278" y1="205" x2="296" y2="205" stroke="#1565A8" stroke-width="1.5" marker-end="url(#arr)"/>
+      <line x1="416" y1="205" x2="434" y2="205" stroke="#1565A8" stroke-width="1.5" marker-end="url(#arr)"/>
+      <line x1="554" y1="205" x2="572" y2="205" stroke="#1565A8" stroke-width="1.5" marker-end="url(#arr)"/>
+      <line x1="692" y1="205" x2="710" y2="205" stroke="#1565A8" stroke-width="1.5" marker-end="url(#arr)"/>
+      <defs>
+        <marker id="arr" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+          <path d="M0,0 L6,3 L0,6 Z" fill="#1565A8"/>
+        </marker>
+      </defs>
+    </svg>
+  </div>
+
+  <div class="code-card reveal" style="margin-bottom:24px;">
+    <div class="code-topbar">
+      <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+      <span class="code-file">indices_sintaxis.sql</span>
+    </div>
+    <div class="code-body">
+      <pre><span class="cm">-- ① ÍNDICE CLUSTERED — define el orden físico de la tabla</span>
+<span class="cm">--   (solo puede haber UNO por tabla; se crea con PK automáticamente)</span>
+<span class="kw">CREATE CLUSTERED INDEX</span> <span class="fn">idx_Emp_ID</span>
+    <span class="kw">ON</span> <span class="tbl">Empleados</span> (<span class="tbl">emp_id</span> <span class="kw">ASC</span>);
+
+<span class="cm">-- ② ÍNDICE NON-CLUSTERED — estructura separada con punteros</span>
+<span class="kw">CREATE NONCLUSTERED INDEX</span> <span class="fn">idx_Emp_Apellido</span>
+    <span class="kw">ON</span> <span class="tbl">Empleados</span> (<span class="tbl">apellido</span> <span class="kw">ASC</span>, <span class="tbl">nombre</span> <span class="kw">ASC</span>);
+
+<span class="cm">-- ③ ÍNDICE UNIQUE — garantiza unicidad en columnas</span>
+<span class="kw">CREATE UNIQUE INDEX</span> <span class="fn">idx_Emp_Email</span>
+    <span class="kw">ON</span> <span class="tbl">Empleados</span> (<span class="tbl">email</span>);
+
+<span class="cm">-- ④ ÍNDICE COMPUESTO — multiple columnas</span>
+<span class="kw">CREATE NONCLUSTERED INDEX</span> <span class="fn">idx_Ventas_FechaProd</span>
+    <span class="kw">ON</span> <span class="tbl">Ventas</span> (<span class="tbl">fecha</span>, <span class="tbl">producto_id</span>)
+    <span class="kw">INCLUDE</span> (<span class="tbl">total</span>, <span class="tbl">cantidad</span>);   <span class="cm">-- columnas cubiertas</span>
+
+<span class="cm">-- ⑤ ÍNDICE FILTRADO — solo un subconjunto de filas</span>
+<span class="kw">CREATE NONCLUSTERED INDEX</span> <span class="fn">idx_EmpActivos</span>
+    <span class="kw">ON</span> <span class="tbl">Empleados</span> (<span class="tbl">apellido</span>)
+    <span class="kw">WHERE</span> <span class="tbl">activo</span> <span class="op">=</span> <span class="num">1</span>;
+
+<span class="cm">-- ⑥ VER fragmentación del índice</span>
+<span class="kw">SELECT</span> <span class="tbl">index_id</span>, <span class="tbl">avg_fragmentation_in_percent</span>
+<span class="kw">FROM</span>   <span class="fn">sys.dm_db_index_physical_stats</span>
+       (<span class="fn">DB_ID</span>(), <span class="fn">OBJECT_ID</span>(<span class="str">'Empleados'</span>), <span class="kw">NULL</span>, <span class="kw">NULL</span>, <span class="str">'DETAILED'</span>);
+
+<span class="cm">-- ⑦ RECONSTRUIR / REORGANIZAR índice</span>
+<span class="kw">ALTER INDEX</span> <span class="fn">idx_Emp_Apellido</span> <span class="kw">ON</span> <span class="tbl">Empleados</span> <span class="kw">REBUILD</span>;
+<span class="kw">ALTER INDEX ALL ON</span> <span class="tbl">Empleados</span> <span class="kw">REORGANIZE</span>;
+
+<span class="cm">-- ⑧ ELIMINAR índice</span>
+<span class="kw">DROP INDEX IF EXISTS</span> <span class="fn">idx_Emp_Apellido</span> <span class="kw">ON</span> <span class="tbl">Empleados</span>;</pre>
+    </div>
+  </div>
+
+  <div class="grid g2 reveal" style="max-width:1100px; width:100%;">
+    <div class="card">
+      <h3 class="c-sky" style="margin-bottom:16px;">🔍 Clustered vs Non-Clustered</h3>
+      <table class="styled-table">
+        <thead style="background:var(--sky);color:var(--sky-d);">
+          <tr><th>Característica</th><th>Clustered</th><th>Non-Clustered</th></tr>
+        </thead>
+        <tbody>
+          <tr style="background:var(--sky-l);"><td>Cantidad por tabla</td><td>Solo 1</td><td>Hasta 999</td></tr>
+          <tr><td>Almacena datos</td><td>✅ Sí</td><td>❌ Punteros</td></tr>
+          <tr style="background:var(--sky-l);"><td>Orden físico</td><td>Sí, ordena</td><td>No cambia</td></tr>
+          <tr><td>Velocidad lectura</td><td>⚡ Muy rápido</td><td>✅ Rápido</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h3 class="c-sky" style="margin-bottom:16px;">💡 ¿Cuándo crear un índice?</h3>
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;">
+        <li style="display:flex;gap:10px;"><span class="c-sky">✅</span><span>Columnas usadas frecuentemente en WHERE, JOIN, ORDER BY</span></li>
+        <li style="display:flex;gap:10px;"><span class="c-sky">✅</span><span>Tablas con muchas lecturas y pocas escrituras</span></li>
+        <li style="display:flex;gap:10px;"><span style="color:var(--peach-d);">❌</span><span>Tablas pequeñas (< 1000 filas) — table scan es más rápido</span></li>
+        <li style="display:flex;gap:10px;"><span style="color:var(--peach-d);">❌</span><span>Columnas con muchos valores repetidos (ej: género)</span></li>
+        <li style="display:flex;gap:10px;"><span style="color:var(--peach-d);">❌</span><span>Tablas con INSERT/UPDATE/DELETE muy frecuentes</span></li>
+      </ul>
+    </div>
+  </div>
+
+</section>
+
+<!-- ════════════════════════════════════════════ 5 · STORED PROCEDURES -->
+<section class="section s-sp" id="sp">
+
+  <div class="sec-head reveal">
+    <div class="sec-number c-ros">05 · SQL Server</div>
+    <h2 class="sec-title">Stored Procedures</h2>
+    <p class="sec-desc">
+      Un <strong>Stored Procedure</strong> (Procedimiento Almacenado) es un conjunto de instrucciones T-SQL
+      precompiladas y almacenadas en la base de datos. Permiten encapsular lógica compleja, aceptar parámetros de entrada/salida y ejecutar operaciones DML completas.
+    </p>
+  </div>
+
+  <!-- lifecycle flow -->
+  <div class="diagram-wrap reveal" style="margin-bottom:24px;">
+    <div class="diagram-title">🔄 Ciclo de Vida de un Stored Procedure</div>
+    <div class="flow" style="justify-content:center;">
+      <div class="flow-step">
+        <div class="flow-circle bg-ros-l">✍️</div>
+        <div class="flow-label c-ros">CREATE<br><small style="color:var(--gray-700);">Definir SP</small></div>
+      </div>
+      <div class="flow-arrow" style="color:var(--rose);">→</div>
+      <div class="flow-step">
+        <div class="flow-circle bg-ros-l">🔧</div>
+        <div class="flow-label c-ros">Compilar<br><small style="color:var(--gray-700);">Plan de ejecución</small></div>
+      </div>
+      <div class="flow-arrow" style="color:var(--rose);">→</div>
+      <div class="flow-step">
+        <div class="flow-circle bg-ros-l">💾</div>
+        <div class="flow-label c-ros">Cachear<br><small style="color:var(--gray-700);">Almacenar plan</small></div>
+      </div>
+      <div class="flow-arrow" style="color:var(--rose);">→</div>
+      <div class="flow-step">
+        <div class="flow-circle bg-ros-l">▶️</div>
+        <div class="flow-label c-ros">EXEC<br><small style="color:var(--gray-700);">Ejecutar directo</small></div>
+      </div>
+      <div class="flow-arrow" style="color:var(--rose);">→</div>
+      <div class="flow-step">
+        <div class="flow-circle bg-ros-l">📤</div>
+        <div class="flow-label c-ros">OUTPUT<br><small style="color:var(--gray-700);">Retornar datos</small></div>
+      </div>
+      <div class="flow-arrow" style="color:var(--rose);">→</div>
+      <div class="flow-step">
+        <div class="flow-circle bg-ros-l">🔄</div>
+        <div class="flow-label c-ros">ALTER / DROP<br><small style="color:var(--gray-700);">Modificar/Eliminar</small></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- stat pills -->
+  <div class="stat-row reveal">
+    <div class="stat-pill"><span class="stat-num c-ros">📥</span><span class="stat-label">Parámetros IN</span></div>
+    <div class="stat-pill"><span class="stat-num c-ros">📤</span><span class="stat-label">Parámetros OUT</span></div>
+    <div class="stat-pill"><span class="stat-num c-ros">⚡</span><span class="stat-label">Precompilado</span></div>
+    <div class="stat-pill"><span class="stat-num c-ros">🔒</span><span class="stat-label">Transacciones</span></div>
+  </div>
+
+  <div class="code-card reveal" style="margin-bottom:24px;">
+    <div class="code-topbar">
+      <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+      <span class="code-file">stored_procedures_sintaxis.sql</span>
+    </div>
+    <div class="code-body">
+      <pre><span class="cm">-- ① SP BÁSICO — sin parámetros</span>
+<span class="kw">CREATE PROCEDURE</span> <span class="fn">sp_GetTodosEmpleados</span>
+<span class="kw">AS</span>
+<span class="kw">BEGIN</span>
+    <span class="kw">SET NOCOUNT ON</span>;     <span class="cm">-- mejora el rendimiento</span>
+    <span class="kw">SELECT</span> <span class="op">*</span> <span class="kw">FROM</span> <span class="tbl">Empleados</span> <span class="kw">ORDER BY</span> <span class="tbl">apellido</span>;
+<span class="kw">END</span>;
+
+<span class="cm">-- Ejecutar</span>
+<span class="kw">EXEC</span> <span class="fn">sp_GetTodosEmpleados</span>;
+
+<span class="cm">-- ② SP CON PARÁMETROS DE ENTRADA</span>
+<span class="kw">CREATE PROCEDURE</span> <span class="fn">sp_GetEmpleadoPorDep</span>
+    <span class="op">@dep_id</span>   <span class="kw">INT</span>,
+    <span class="op">@activo</span>   <span class="kw">BIT</span> <span class="op">=</span> <span class="num">1</span>   <span class="cm">-- parámetro con valor por defecto</span>
+<span class="kw">AS</span>
+<span class="kw">BEGIN</span>
+    <span class="kw">SET NOCOUNT ON</span>;
+    <span class="kw">SELECT</span> <span class="tbl">emp_id</span>, <span class="tbl">nombre</span>, <span class="tbl">apellido</span>, <span class="tbl">salario</span>
+    <span class="kw">FROM</span>   <span class="tbl">Empleados</span>
+    <span class="kw">WHERE</span>  <span class="tbl">dep_id</span> <span class="op">=</span> <span class="op">@dep_id</span>
+      <span class="kw">AND</span>  <span class="tbl">activo</span> <span class="op">=</span> <span class="op">@activo</span>;
+<span class="kw">END</span>;
+
+<span class="kw">EXEC</span> <span class="fn">sp_GetEmpleadoPorDep</span> <span class="op">@dep_id</span> <span class="op">=</span> <span class="num">3</span>, <span class="op">@activo</span> <span class="op">=</span> <span class="num">1</span>;
+
+<span class="cm">-- ③ SP CON PARÁMETRO DE SALIDA (OUTPUT)</span>
+<span class="kw">CREATE PROCEDURE</span> <span class="fn">sp_InsertarEmpleado</span>
+    <span class="op">@nombre</span>   <span class="kw">VARCHAR</span>(<span class="num">80</span>),
+    <span class="op">@dep_id</span>   <span class="kw">INT</span>,
+    <span class="op">@salario</span>  <span class="kw">DECIMAL</span>(<span class="num">10,2</span>),
+    <span class="op">@nuevo_id</span> <span class="kw">INT OUTPUT</span>     <span class="cm">-- retorna el ID generado</span>
+<span class="kw">AS</span>
+<span class="kw">BEGIN</span>
+    <span class="kw">SET NOCOUNT ON</span>;
+    <span class="kw">BEGIN TRY</span>
+        <span class="kw">BEGIN TRANSACTION</span>;
+            <span class="kw">INSERT INTO</span> <span class="tbl">Empleados</span> (<span class="tbl">nombre</span>, <span class="tbl">dep_id</span>, <span class="tbl">salario</span>, <span class="tbl">activo</span>)
+            <span class="kw">VALUES</span> (<span class="op">@nombre</span>, <span class="op">@dep_id</span>, <span class="op">@salario</span>, <span class="num">1</span>);
+            <span class="kw">SET</span> <span class="op">@nuevo_id</span> <span class="op">=</span> <span class="fn">SCOPE_IDENTITY</span>();
+        <span class="kw">COMMIT TRANSACTION</span>;
+    <span class="kw">END TRY</span>
+    <span class="kw">BEGIN CATCH</span>
+        <span class="kw">ROLLBACK TRANSACTION</span>;
+        <span class="kw">THROW</span>;      <span class="cm">-- propaga el error</span>
+    <span class="kw">END CATCH</span>
+<span class="kw">END</span>;
+
+<span class="cm">-- Usar parámetro OUTPUT</span>
+<span class="kw">DECLARE</span> <span class="op">@id_generado</span> <span class="kw">INT</span>;
+<span class="kw">EXEC</span> <span class="fn">sp_InsertarEmpleado</span>
+    <span class="op">@nombre</span>   <span class="op">=</span> <span class="str">'María García'</span>,
+    <span class="op">@dep_id</span>   <span class="op">=</span> <span class="num">2</span>,
+    <span class="op">@salario</span>  <span class="op">=</span> <span class="num">3500.00</span>,
+    <span class="op">@nuevo_id</span> <span class="op">=</span> <span class="op">@id_generado</span> <span class="kw">OUTPUT</span>;
+<span class="kw">PRINT</span> <span class="str">'ID creado: '</span> <span class="op">+</span> <span class="fn">CAST</span>(<span class="op">@id_generado</span> <span class="kw">AS VARCHAR</span>);
+
+<span class="cm">-- ④ MODIFICAR un SP</span>
+<span class="kw">ALTER PROCEDURE</span> <span class="fn">sp_GetTodosEmpleados</span>
+<span class="kw">AS</span>
+<span class="kw">BEGIN</span>
+    <span class="kw">SELECT</span> <span class="tbl">emp_id</span>, <span class="tbl">nombre</span>, <span class="tbl">salario</span>
+    <span class="kw">FROM</span>   <span class="tbl">Empleados</span>
+    <span class="kw">WHERE</span>  <span class="tbl">activo</span> <span class="op">=</span> <span class="num">1</span>;
+<span class="kw">END</span>;
+
+<span class="cm">-- ⑤ ELIMINAR</span>
+<span class="kw">DROP PROCEDURE IF EXISTS</span> <span class="fn">sp_GetTodosEmpleados</span>;</pre>
+    </div>
+  </div>
+
+  <!-- SP vs Funciones -->
+  <div class="diagram-wrap reveal" style="margin-bottom:24px;">
+    <div class="diagram-title">⚖️ Stored Procedures vs Funciones — ¿Cuándo usar cada uno?</div>
+    <table class="styled-table">
+      <thead style="background:var(--rose);color:var(--rose-d);">
+        <tr>
+          <th>Aspecto</th>
+          <th>Stored Procedure</th>
+          <th>Función</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="background:var(--rose-l);"><td>Retorna valor</td><td>Opcional (OUTPUT / result set)</td><td>Obligatorio siempre</td></tr>
+        <tr><td>Uso en SELECT</td><td>❌ No puede</td><td>✅ Sí puede</td></tr>
+        <tr style="background:var(--rose-l);"><td>Transacciones</td><td>✅ BEGIN/COMMIT/ROLLBACK</td><td>❌ No permite</td></tr>
+        <tr><td>DML (INSERT/UPDATE)</td><td>✅ Completo</td><td>⚠️ Limitado</td></tr>
+        <tr style="background:var(--rose-l);"><td>Manejo de errores</td><td>✅ TRY/CATCH</td><td>⚠️ Limitado</td></tr>
+        <tr><td>Plan de ejecución</td><td>✅ Cacheado</td><td>✅ Cacheado</td></tr>
+        <tr style="background:var(--rose-l);"><td>Ideal para</td><td>Operaciones complejas, lógica de negocio</td><td>Cálculos, transformaciones</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid g3 reveal" style="max-width:1100px; width:100%;">
+    <div class="card">
+      <div class="card-icon bg-ros-l">⚡</div>
+      <h3 class="c-ros">Rendimiento</h3>
+      <p>El plan de ejecución se compila una sola vez y se cachea. Las siguientes llamadas son significativamente más rápidas.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon bg-ros-l">🔒</div>
+      <h3 class="c-ros">Seguridad</h3>
+      <p>Se otorga permiso de EXEC al usuario sin exponer las tablas directamente. Previene inyección SQL.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon bg-ros-l">🔄</div>
+      <h3 class="c-ros">Mantenimiento</h3>
+      <p>La lógica centralizada en el SP permite actualizar el comportamiento sin modificar el código de la aplicación.</p>
+    </div>
+  </div>
+
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer class="footer">
+  <strong>SQL Server · Semana 09</strong> &nbsp;·&nbsp; Base de Datos II &nbsp;·&nbsp;
+  Mg. Ing. Raúl Fernández Bejarano &nbsp;·&nbsp; UPLA &nbsp;·&nbsp; 2026
+</footer>
+
+<a href="#top" class="back-top" id="backTop">↑</a>
+
+<script>
+  /* ─── Particles ─── */
+  const snippets = [
+    'CREATE VIEW','SELECT *','ALTER TABLE','INDEX ON','EXEC sp_',
+    'INNER JOIN','GROUP BY','PARTITION BY','SCHEMA::','BEGIN TRAN',
+    'ROLLBACK','COMMIT','DECLARE @x','RETURNS TABLE','OUTPUT',
+    'SCHEMABINDING','CLUSTERED','NONCLUSTERED','INCLUDE','WHERE activo=1',
+  ];
+  const container = document.getElementById('particles');
+  for (let i = 0; i < 28; i++) {
+    const el = document.createElement('div');
+    el.className = 'particle';
+    el.textContent = snippets[i % snippets.length];
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.animationDuration = (18 + Math.random() * 24) + 's';
+    el.style.animationDelay = '-' + (Math.random() * 30) + 's';
+    el.style.fontSize = (9 + Math.random() * 5) + 'px';
+    container.appendChild(el);
+  }
+
+  /* ─── Scroll reveal ─── */
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.08 });
+  reveals.forEach(r => obs.observe(r));
+
+  /* ─── Back to top ─── */
+  const backTop = document.getElementById('backTop');
+  window.addEventListener('scroll', () => {
+    backTop.classList.toggle('show', window.scrollY > 500);
+  });
+</script>
+</body>
+</html>
